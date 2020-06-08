@@ -27,8 +27,4 @@ Run the server with `cargo run`:
 cargo run
 ```
 
-...or by starting the binary manually:
-
-```
-target\debug\bedroxide.exe
-```
+Alternatively you can start the server by running the binary found in `target\debug\`.
