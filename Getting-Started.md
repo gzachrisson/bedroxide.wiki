@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Prerequisites
 
 You need to have [Rust](https://www.rust-lang.org/tools/install) and [Git](https://git-scm.com/downloads) installed.
