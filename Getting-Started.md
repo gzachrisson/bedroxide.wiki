@@ -21,7 +21,7 @@ cargo build
 
 ## Running the Bedroxide server
 
-Run the server with `cargo run`:
+Run the server by typing:
 
 ```
 cargo run
