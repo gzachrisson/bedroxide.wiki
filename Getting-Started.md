@@ -1,6 +1,6 @@
 ## Prerequisites
 
-You need to have [Rust](https://www.rust-lang.org/tools/install) and [Git](https://git-scm.com/downloads) installed.
+You need to have [Git](https://git-scm.com/downloads) installed to get the source code and [Rust](https://www.rust-lang.org/tools/install) installed to build the server.
 
 ## Getting the source
 
