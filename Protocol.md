@@ -9,3 +9,4 @@ Information about the protocol can be found in the resources below.
 - [MiNET - C# Bedrock Server](https://github.com/NiclasOlofsson/MiNET/wiki)
 - [NukkitX/Protocol - Bedrock Protocol library in Java](https://github.com/NukkitX/Protocol)
 - [NukkitX/Network - RakNet library in Java](https://github.com/NukkitX/Network)
+- [gophertunnel - Bedrock Protocol library in Go](https://github.com/Sandertv/gophertunnel)
