@@ -8,3 +8,4 @@ Information about the protocol can be found in the resources below.
 - [wiki.vg/Bedrock_Protocol](https://wiki.vg/Bedrock_Protocol)
 - [MiNET - C# Bedrock Server](https://github.com/NiclasOlofsson/MiNET/wiki)
 - [NukkitX/Protocol - Bedrock Protocol library in Java](https://github.com/NukkitX/Protocol)
+- [NukkitX/Network - RakNet library in Java](https://github.com/NukkitX/Network)
