@@ -10,3 +10,68 @@ Information about the protocol can be found in the resources below.
 - [NukkitX/Protocol - Bedrock Protocol library in Java](https://github.com/NukkitX/Protocol)
 - [NukkitX/Network - RakNet library in Java](https://github.com/NukkitX/Network)
 - [gophertunnel - Bedrock Protocol library in Go](https://github.com/Sandertv/gophertunnel)
+
+## Datagram
+
+<table>
+  <tr>
+    <th colspan="3">Field Name</th>
+    <th>Field Type</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td colspan="3">Bitflags (?) (/Message ID)</td>
+    <td>u8</td><td>Bit 7=1 means valid datagram (?)</td>
+  </tr>
+  <tr>
+    <td colspan="3">Sequence number</td>
+    <td>u24_le (?)</td>
+    <td>Used to lookup datagrams for ACKs</td>
+  </tr>
+  <tr>
+    <td rowspan="9">Messages</td>
+    <td colspan="2">Bitflags (?)</td>
+    <td>u8</td>
+    <td>Bits 7-5 are reliability. Bit 4 is 1 if the message is fragmented.</td>
+  </tr>
+  <tr>
+    <td colspan="2">Length in bits</td>
+    <td>?16_?? (2 bytes)</td>
+    <td>Message data length in bits.</td>
+  </tr>
+  <tr>
+    <td>Reliable</td>
+    <td>Sequence number</td>
+    <td>u24_le</td>
+    <td>Only if reliable. Used to prevent returning duplicated messages to the user.</td>
+  </tr>
+  <tr>
+    <td rowspan="2">Order/sequence</td>
+    <td>Sequence number</td>
+    <td>u24_le</td>
+    <td rowspan="2">Only if ordered or sequenced. Used to reorder messages on the same channel.</td>
+  </tr>
+  <tr>
+    <td>Ordering channel</td>
+    <td>u8</td>
+  </tr>
+  <tr>
+    <td rowspan="3">Fragment</td>
+    <td>Number of splits</td>
+    <td>?64_?? (4 bytes)</td>
+    <td rowspan="3">Only if fragmented (message over MTU size).</td>
+  </tr>
+  <tr>
+    <td>Split ID</td>
+    <td>u16_??</td>
+  </tr>
+  <tr>
+    <td>Index into number of splits</td>
+    <td>?64_?? (4 bytes)</td>
+  </tr>
+  <tr>
+    <td colspan="2">Data</td>
+    <td>ceil(Length in bits/8) bytes</td>
+    <td></td>
+  </tr>
+</table>
