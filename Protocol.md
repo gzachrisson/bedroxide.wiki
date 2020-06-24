@@ -17,14 +17,14 @@ Information about the protocol can be found in the resources below.
   <tr>
     <th colspan="3">Field Name</th>
     <th>Field Type</th>
-    <th>Notes</th>
+    <th>Comments</th>
   </tr>
   <tr>
-    <td colspan="3">Bitflags (?) (/Message ID)</td>
-    <td>u8</td><td>Bit 7=1 means valid datagram (?)</td>
+    <td colspan="3">Datagram Header Bitflags</td>
+    <td>u8</td><td>Bit 7: isValid (=1. Datagram, not offline data.)<br>Bit 6: isAck (=0)<br>Bit 5: isNack (=0)<br>Bit 4: isPacketPair<br>Bit 3: isContinuousSend<br>Bit 2: needsBAndAs<br>Bit 1-0: Unused (=0)</td>
   </tr>
   <tr>
-    <td colspan="3">Sequence number</td>
+    <td colspan="3">Datagram number</td>
     <td>u24_le (?)</td>
     <td>Used to lookup datagrams for ACKs</td>
   </tr>
@@ -32,7 +32,7 @@ Information about the protocol can be found in the resources below.
     <td rowspan="9">Messages</td>
     <td colspan="2">Bitflags (?)</td>
     <td>u8</td>
-    <td>Bits 7-5 are reliability. Bit 4 is 1 if the message is fragmented.</td>
+    <td>Bits 7-5 are Reliability (see below). Bit 4 is 1 if the message is fragmented.</td>
   </tr>
   <tr>
     <td colspan="2">Length in bits</td>
@@ -75,3 +75,103 @@ Information about the protocol can be found in the resources below.
     <td></td>
   </tr>
 </table>
+
+Reliability:
+<table>
+  <tr>
+    <th>Number</th>
+    <th>Meaning</th>
+    <th>Comments</td>
+  </tr>
+  <tr>
+    <td>0</td>
+    <td>Unreliable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Unreliable Sequenced</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Reliable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Reliable Ordered</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Reliable Sequenced</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Unreliable (with ACK receipt)</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Reliable (with ACK receipt)</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>Reliable Ordered (with ACK receipt)</td>
+    <td></td>
+  </tr>
+</table>
+
+## Ack
+
+<table>
+  <tr>
+    <th colspan="3">Field Name</th>
+    <th>Field Type</th>
+    <th>Comments</th>
+  </tr>
+  <tr>
+    <td colspan="3">Datagram Header Bitflags</td>
+    <td>u8</td>
+    <td>Bit 7: isValid (=1. Datagram, not offline data.)<br>Bit 6: isAck (=1)<br>Bit 5: hasBAndAS (=0/1. Can be set to 0.)<br>Bit 4-0: Unused (=0)</td>
+  </tr>
+  <tr>
+    <td colspan="3">AS</td>
+    <td>float (?)</td>
+    <td>Only if hasBAndAS=1. Data arrival rate.</td>
+  </tr>
+  <tr>
+    <td colspan="3">Record count</td>
+    <td>?16_??</td>
+    <td>Number of records below.</td>
+  </tr>
+  <tr>
+    <td rowspan="4">Record</td>
+    <td colspan="2">Is Range?</td>
+    <td>u8</td>
+    <td>0=range, 1=no range</td>
+  </tr>
+  <tr>
+    <td>No range</td>
+    <td>Index</td>
+    <td>u24_le</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="2">Range</td>
+    <td>Start index</td>
+    <td>u24_le</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>End index</td>
+    <td>u24_le</td>
+    <td></td>
+  </tr>
+</table>
+
+## Nack
+TBD
