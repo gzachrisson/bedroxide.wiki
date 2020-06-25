@@ -117,17 +117,17 @@ Reliability:
   <tr>
     <td>5</td>
     <td>Unreliable (with ACK receipt)</td>
-    <td></td>
+    <td>Not sent on the wire. 0 (Unreliable) is sent instead.</td>
   </tr>
   <tr>
     <td>6</td>
     <td>Reliable (with ACK receipt)</td>
-    <td></td>
+    <td>Not sent on the wire. 2 (Reliable) sent instead.</td>
   </tr>
   <tr>
     <td>7</td>
     <td>Reliable Ordered (with ACK receipt)</td>
-    <td></td>
+    <td>Not sent on the wire. 3 (Reliable Ordered) sent instead.</td>
   </tr>
 </table>
 
