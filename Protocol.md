@@ -32,7 +32,7 @@ Information about the protocol can be found in the resources below.
     <td rowspan="10">Messages</td>
     <td colspan="2">Bitflags</td>
     <td>u8</td>
-    <td>Bits 7-5: Reliability (see below)<br>Bit 4: Fragmentation (=1 if the message is fragmented)</td>
+    <td>Bits 7-5: Reliability (see below)<br>Bit 4: hasSplitPacket (=1 if the message is part of a split packet)</td>
   </tr>
   <tr>
     <td colspan="2">Data bit length</td>
@@ -62,10 +62,10 @@ Information about the protocol can be found in the resources below.
     <td>u8</td>
   </tr>
   <tr>
-    <td rowspan="3">Fragment</td>
+    <td rowspan="3">Split packet</td>
     <td>Split packet count</td>
     <td>u32_be</td>
-    <td rowspan="3">Only if fragmented (message over MTU size).</td>
+    <td rowspan="3">Only if hasSplitPacket=1 (message over MTU size).</td>
   </tr>
   <tr>
     <td>Split packet ID</td>
