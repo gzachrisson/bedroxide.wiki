@@ -35,9 +35,9 @@ Information about the protocol can be found in the resources below.
     <td>Bits 7-5: Reliability (see below)<br>Bit 4: Fragmentation (=1 if the message is fragmented)</td>
   </tr>
   <tr>
-    <td colspan="2">Length in bits</td>
+    <td colspan="2">Data bit length</td>
     <td>u16_be</td>
-    <td>Message data length in bits.</td>
+    <td></td>
   </tr>
   <tr>
     <td>Reliable</td>
@@ -77,7 +77,7 @@ Information about the protocol can be found in the resources below.
   </tr>
   <tr>
     <td colspan="2">Data</td>
-    <td>ceil(Length in bits/8) bytes</td>
+    <td>Ceil(Data bit length / 8) bytes</td>
     <td></td>
   </tr>
 </table>
