@@ -29,25 +29,31 @@ Information about the protocol can be found in the resources below.
     <td>Used to lookup datagrams for ACKs</td>
   </tr>
   <tr>
-    <td rowspan="9">Messages</td>
+    <td rowspan="10">Messages</td>
     <td colspan="2">Bitflags</td>
     <td>u8</td>
     <td>Bits 7-5: Reliability (see below)<br>Bit 4: Fragmentation (=1 if the message is fragmented)</td>
   </tr>
   <tr>
     <td colspan="2">Length in bits</td>
-    <td>?16_?? (2 bytes)</td>
+    <td>u16_be</td>
     <td>Message data length in bits.</td>
   </tr>
   <tr>
     <td>Reliable</td>
-    <td>Sequence number</td>
+    <td>Reliable message number</td>
     <td>u24_le</td>
     <td>Only if reliable. Used to prevent returning duplicated messages to the user.</td>
   </tr>
   <tr>
-    <td rowspan="2">Order/sequence</td>
-    <td>Sequence number</td>
+    <td>Sequence</td>
+    <td>Sequencing Index</td>
+    <td>u24_le</td>
+    <td>Only if sequenced.</td>
+  </tr>
+  <tr>
+    <td rowspan="2">Order</td>
+    <td>Ordering Index</td>
     <td>u24_le</td>
     <td rowspan="2">Only if ordered or sequenced. Used to reorder messages on the same channel.</td>
   </tr>
@@ -57,17 +63,17 @@ Information about the protocol can be found in the resources below.
   </tr>
   <tr>
     <td rowspan="3">Fragment</td>
-    <td>Number of splits</td>
-    <td>?64_?? (4 bytes)</td>
+    <td>Split packet count</td>
+    <td>u32_be</td>
     <td rowspan="3">Only if fragmented (message over MTU size).</td>
   </tr>
   <tr>
-    <td>Split ID</td>
-    <td>u16_??</td>
+    <td>Split packet ID</td>
+    <td>u16_be</td>
   </tr>
   <tr>
-    <td>Index into number of splits</td>
-    <td>?64_?? (4 bytes)</td>
+    <td>Split packet index</td>
+    <td>u32_be</td>
   </tr>
   <tr>
     <td colspan="2">Data</td>
