@@ -25,14 +25,14 @@ Information about the protocol can be found in the resources below.
   </tr>
   <tr>
     <td colspan="3">Datagram number</td>
-    <td>u24_le (?)</td>
+    <td>u24_le</td>
     <td>Used to lookup datagrams for ACKs</td>
   </tr>
   <tr>
     <td rowspan="9">Messages</td>
-    <td colspan="2">Bitflags (?)</td>
+    <td colspan="2">Bitflags</td>
     <td>u8</td>
-    <td>Bits 7-5 are Reliability (see below). Bit 4 is 1 if the message is fragmented.</td>
+    <td>Bits 7-5: Reliability (see below)<br>Bit 4: Fragmentation (=1 if the message is fragmented)</td>
   </tr>
   <tr>
     <td colspan="2">Length in bits</td>
@@ -140,38 +140,64 @@ Reliability:
   </tr>
   <tr>
     <td colspan="3">AS</td>
-    <td>float (?)</td>
+    <td>float_be</td>
     <td>Only if hasBAndAS=1. Data arrival rate.</td>
   </tr>
   <tr>
-    <td colspan="3">Record count</td>
-    <td>?16_??</td>
-    <td>Number of records below.</td>
+    <td colspan="3">Range count</td>
+    <td>u16_be</td>
+    <td>Number of ranges below.</td>
   </tr>
   <tr>
-    <td rowspan="4">Record</td>
-    <td colspan="2">Is Range?</td>
+    <td rowspan="3">Range</td>
+    <td colspan="2">Max equal to min?</td>
     <td>u8</td>
-    <td>0=range, 1=no range</td>
+    <td>0=no, 1=yes</td>
   </tr>
   <tr>
-    <td>No range</td>
-    <td>Index</td>
+    <td colspan="2">Min Index</td>
     <td>u24_le</td>
-    <td></td>
+    <td>Datagram number.</td>
   </tr>
   <tr>
-    <td rowspan="2">Range</td>
-    <td>Start index</td>
+    <td colspan="2">Max Index</td>
     <td>u24_le</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>End index</td>
-    <td>u24_le</td>
-    <td></td>
+    <td>Only if "Max equal to min"=no. Datagram number.</td>
   </tr>
 </table>
 
 ## Nack
-TBD
+
+<table>
+  <tr>
+    <th colspan="3">Field Name</th>
+    <th>Field Type</th>
+    <th>Comments</th>
+  </tr>
+  <tr>
+    <td colspan="3">Datagram Header Bitflags</td>
+    <td>u8</td>
+    <td>Bit 7: isValid (=1. Datagram, not offline data.)<br>Bit 6: isAck (=0)<br>Bit 5: isNack (=1)<br>Bit 4-0: Unused (=0)</td>
+  </tr>
+  <tr>
+    <td colspan="3">Range count</td>
+    <td>u16_be</td>
+    <td>Number of ranges below.</td>
+  </tr>
+  <tr>
+    <td rowspan="3">Range</td>
+    <td colspan="2">Max equal to min?</td>
+    <td>u8</td>
+    <td>0=no, 1=yes</td>
+  </tr>
+  <tr>
+    <td colspan="2">Min Index</td>
+    <td>u24_le</td>
+    <td>Datagram number.</td>
+  </tr>
+  <tr>
+    <td colspan="2">Max Index</td>
+    <td>u24_le</td>
+    <td>Only if "Max equal to min"=no. Datagram number.</td>
+  </tr>
+</table>
