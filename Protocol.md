@@ -20,7 +20,8 @@ Information about the protocol can be found in the resources below.
     <th>Comments</th>
   </tr>
   <tr>
-    <td colspan="3">Datagram Header Bitflags</td>
+    <td rowspan="2">Datagram Header</td>
+    <td colspan="2">Bitflags</td>
     <td>u8</td>
     <td>
       Bit 7: isValid (=1. Datagram, not offline data.)<br>
@@ -33,7 +34,7 @@ Information about the protocol can be found in the resources below.
     </td>
   </tr>
   <tr>
-    <td colspan="3">Datagram number</td>
+    <td colspan="2">Datagram number</td>
     <td>u24_le</td>
     <td>Used to lookup datagrams for ACKs</td>
   </tr>
@@ -149,12 +150,13 @@ Reliability:
     <th>Comments</th>
   </tr>
   <tr>
-    <td colspan="3">Datagram Header Bitflags</td>
+    <td rowspan="2">Datagram Header</td>
+    <td colspan="2">Bitflags</td>
     <td>u8</td>
-    <td>Bit 7: isValid (=1. Datagram, not offline data.)<br>Bit 6: isAck (=1)<br>Bit 5: hasBAndAS (=0/1. Can be set to 0.)<br>Bit 4-0: Unused (=0)</td>
+    <td>Bit 7: isValid (=1. Datagram, not offline data.)<br>Bit 6: isAck (=1)<br>Bit 5: hasBAndAS (=0/1. Set to 1 if the remote peer has sent a datagram with needsBAndAS.)<br>Bit 4-0: Unused (=0)</td>
   </tr>
   <tr>
-    <td colspan="3">AS</td>
+    <td colspan="2">AS</td>
     <td>float_be</td>
     <td>Only if hasBAndAS=1. Data arrival rate.</td>
   </tr>
@@ -190,7 +192,8 @@ Reliability:
     <th>Comments</th>
   </tr>
   <tr>
-    <td colspan="3">Datagram Header Bitflags</td>
+    <td>Datagram Header</td>
+    <td colspan="2">Bitflags</td>
     <td>u8</td>
     <td>Bit 7: isValid (=1. Datagram, not offline data.)<br>Bit 6: isAck (=0)<br>Bit 5: isNack (=1)<br>Bit 4-0: Unused (=0)</td>
   </tr>
