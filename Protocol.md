@@ -21,7 +21,16 @@ Information about the protocol can be found in the resources below.
   </tr>
   <tr>
     <td colspan="3">Datagram Header Bitflags</td>
-    <td>u8</td><td>Bit 7: isValid (=1. Datagram, not offline data.)<br>Bit 6: isAck (=0)<br>Bit 5: isNack (=0)<br>Bit 4: isPacketPair<br>Bit 3: isContinuousSend<br>Bit 2: needsBAndAs<br>Bit 1-0: Unused (=0)</td>
+    <td>u8</td>
+    <td>
+      Bit 7: isValid (=1. Datagram, not offline data.)<br>
+      Bit 6: isAck (=0)<br>
+      Bit 5: isNack (=0)<br>
+      Bit 4: isPacketPair (=0. Doesn't seem to be used anymore.)<br>
+      Bit 3: isContinuousSend (=1 for the second datagram when sending multiple at a time. Used for sliding window congestion control.)<br>
+      Bit 2: needsBAndAs (=1 if sliding window is in slow start. Receiver should add AS in ACKs after receiving needsBAndAs.)<br>
+      Bit 1-0: Unused (=0)
+    </td>
   </tr>
   <tr>
     <td colspan="3">Datagram number</td>
@@ -117,7 +126,7 @@ Reliability:
   <tr>
     <td>5</td>
     <td>Unreliable (with ACK receipt)</td>
-    <td>Not sent on the wire. 0 (Unreliable) is sent instead.</td>
+    <td>Not sent on the wire. 0 (Unreliable) is sent instead. See <code>ReliabilityLayer::WriteToBitStreamFromInternalPacket()</code> in <a href="https://github.com/facebookarchive/RakNet/blob/master/Source/ReliabilityLayer.cpp">ReliabilityLayer.cpp</a>.</td>
   </tr>
   <tr>
     <td>6</td>
