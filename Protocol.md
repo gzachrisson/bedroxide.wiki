@@ -59,7 +59,7 @@ Information about the protocol can be found in the resources below.
     <td>Sequence</td>
     <td>Sequencing Index</td>
     <td>u24_le</td>
-    <td>Only if sequenced.</td>
+    <td>Only if sequenced. Sequencing Index is reset to 0 when Ordering Index is incremented for the same channel.</td>
   </tr>
   <tr>
     <td rowspan="2">Order</td>
