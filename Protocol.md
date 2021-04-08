@@ -219,3 +219,7 @@ Reliability:
     <td>Only if "Max equal to min"=no. Datagram number.</td>
   </tr>
 </table>
+
+## Cipher
+In Bedrock 1.16.220 the cipher algorithm was changed to AESGCM256 for UDP stream.
+See the [release notes](https://feedback.minecraft.net/hc/en-us/articles/360059426071-Minecraft-1-16-220-Bedrock-).
