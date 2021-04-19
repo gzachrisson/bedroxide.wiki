@@ -65,7 +65,7 @@ Information about the protocol can be found in the resources below.
     <td rowspan="2">Order</td>
     <td>Ordering Index</td>
     <td>u24_le</td>
-    <td rowspan="2">Only if ordered or sequenced. Used to reorder messages on the same channel.</td>
+    <td rowspan="2">Only if ordered or sequenced. Used to reorder messages on the same channel. Ordering channel can be 0 to 31.</td>
   </tr>
   <tr>
     <td>Ordering channel</td>
