@@ -143,7 +143,7 @@ Reliability:
   </tr>
 </table>
 
-## Ack
+### Ack
 
 <table>
   <tr>
@@ -185,7 +185,7 @@ Reliability:
   </tr>
 </table>
 
-## Nack
+### Nack
 
 <table>
   <tr>
