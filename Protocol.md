@@ -222,6 +222,31 @@ Reliability:
   </tr>
 </table>
 
-## Cipher
+## Bedrock protocol
+
+### Data types
+
+<table>
+  <tr>
+    <th>Data type</th>
+    <th>Description</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>Varint</td>
+    <td>A variable sized integer encoded as a byte stream with 7-bits being used in each byte for the data. The highest bit in each byte is 1 if there are more bytes and 0 if it is the last byte. The lowest significant bits are sent first.</td>
+    <td>Binary data bytes:<br>
+      <b>1</b>0011011<br>
+      <b>1</b>0110111<br>
+      <b>0</b>1011101<br>
+      <br>
+      Resulting number:<br>
+      1011101&nbsp;0110111&nbsp;0011011&nbsp;=<br>
+      0001&nbsp;0111&nbsp;0101&nbsp;1011&nbsp;1001&nbsp;1011&nbsp;=<br>
+      0x175B9B = 1530779 dec
+  </tr>
+</table>
+
+### Cipher
 In Bedrock 1.16.220 the cipher algorithm was changed to AESGCM256 for UDP stream.
 See the [release notes](https://feedback.minecraft.net/hc/en-us/articles/360059426071-Minecraft-1-16-220-Bedrock-).
