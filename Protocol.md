@@ -247,6 +247,27 @@ Reliability:
   </tr>
 </table>
 
+### RakNet data
+The data received from/sent to RakNet looks like this:
+
+<table>
+  <tr>
+    <th>Field Name</th>
+    <th>Field Type</th>
+    <th>Comments</th>
+  </tr>
+  <tr>
+    <td>Message ID</td>
+    <td>u8</td>
+    <td>Has the value 0xfe.</td>
+  </tr>
+  <tr>
+    <td>Payload</td>
+    <td>Deflate encoded byte stream</td>
+    <td>The payload consists of Bedrock packets.</td>
+  </tr>
+</table>
+
 ### Cipher
 In Bedrock 1.16.220 the cipher algorithm was changed to AESGCM256 for UDP stream.
 See the [release notes](https://feedback.minecraft.net/hc/en-us/articles/360059426071-Minecraft-1-16-220-Bedrock-).
