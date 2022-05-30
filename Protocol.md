@@ -264,7 +264,54 @@ The data received from/sent to RakNet looks like this:
   <tr>
     <td>Payload</td>
     <td>Deflate encoded byte stream</td>
-    <td>The payload consists of Bedrock packets.</td>
+    <td>The payload consists of one or more Bedrock packets.</td>
+  </tr>
+</table>
+
+### Bedrock packet
+
+<table>
+  <tr>
+    <th>Field Name</th>
+    <th>Field Type</th>
+    <th>Comments</th>
+  </tr>
+  <tr>
+    <td>Length</td>
+    <td>Varint</td>
+    <td>The length in bytes of the packet including the ID below.</td>
+  </tr>
+  <tr>
+    <td>Packet ID</td>
+    <td>Varint</td>
+    <td>The packet ID:<br>
+      0x01: Login<br>
+      ...
+    </td>
+  </tr>
+  <tr>
+    <td>Packet payload</td>
+    <td>Packet specific</td>
+    <td>Contains the actual data of the Bedrock packet. See information about the individual packets for more information.</td>
+  </tr>
+</table>
+
+### Packets
+
+In the sections below you find information about the Bedrock Packet payload for each packet type.
+
+#### 0x01 - Login
+
+<table>
+  <tr>
+    <th>Field Name</th>
+    <th>Field Type</th>
+    <th>Comments</th>
+  </tr>
+  <tr>
+    <td>TBD</td>
+    <td>TBD</td>
+    <td>TBD</td>
   </tr>
 </table>
 
