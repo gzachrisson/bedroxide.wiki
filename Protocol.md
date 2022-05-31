@@ -328,7 +328,7 @@ In the sections below you find information about the Bedrock Packet payload for 
     <td>Certificate chain</td>
     <td>JSON</td>
     <td>UTF8 encoded JSON object with array of JSON Web Tokens in the "chain" field:<br>
-      <pre>{"chain":["eyJhbGciO..."]}</pre>
+      <pre>{"chain":["eyJhbGciO...RxZU","eyJ.."]}</pre>
     </td>
   </tr>
   <tr>
