@@ -304,14 +304,40 @@ In the sections below you find information about the Bedrock Packet payload for 
 
 <table>
   <tr>
-    <th>Field Name</th>
+    <th colspan="2">Field Name</th>
     <th>Field Type</th>
     <th>Comments</th>
   </tr>
   <tr>
-    <td>TBD</td>
-    <td>TBD</td>
-    <td>TBD</td>
+    <td colspan="2">Protocol version</td>
+    <td>i32_be (signed?)</td>
+    <td>The Bedrock protocol version. For example "503" dec.</td>
+  </tr>
+  <tr>
+    <td colspan="2">Payload length</td>
+    <td>VarInt (u32)</td>
+    <td>The length of the Payload in bytes.</td>
+  </tr>
+  <tr>
+    <td rowspan="4">Payload</td>
+    <td>Certificate chain length</td>
+    <td>i32 (u32??)</td>
+    <td>The length of the certificate chain data.</td>
+  </tr>
+  <tr>
+    <td>Certificate chain</td>
+    <td>JWT</td>
+    <td>UTF8 encoded JWT (JSON Web Token).</td>
+  </tr>
+  <tr>
+    <td>Skin data length</td>
+    <td>i32 (u32??)</td>
+    <td>The length of the skin data.</td>
+  </tr>
+  <tr>
+    <td>Skin data</td>
+    <td>JWT</td>
+    <td>UTF8 encoded JWT (JSON Web Token).</td>
   </tr>
 </table>
 
