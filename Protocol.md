@@ -326,8 +326,10 @@ In the sections below you find information about the Bedrock Packet payload for 
   </tr>
   <tr>
     <td>Certificate chain</td>
-    <td>JWT</td>
-    <td>UTF8 encoded JWT (JSON Web Token).</td>
+    <td>JSON</td>
+    <td>UTF8 encoded JSON object with array of JSON Web Tokens in the "chain" field:<br>
+      <pre>{"chain":["eyJhbGciO..."]}</pre>
+    </td>
   </tr>
   <tr>
     <td>Skin data length</td>
@@ -336,8 +338,10 @@ In the sections below you find information about the Bedrock Packet payload for 
   </tr>
   <tr>
     <td>Skin data</td>
-    <td>JWT</td>
-    <td>UTF8 encoded JWT (JSON Web Token).</td>
+    <td><a href="https://jwt.io/">JWT</a></td>
+    <td>UTF8 encoded JWT (JSON Web Token).<br>
+      <pre>eyJhbGciOiJFUzM4NCIsIng1dSI6Ik1I...</pre>
+    </td>
   </tr>
 </table>
 
