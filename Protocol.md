@@ -321,7 +321,7 @@ In the sections below you find information about the Bedrock Packet payload for 
   <tr>
     <td rowspan="4">Payload</td>
     <td>Certificate chain length</td>
-    <td>i32 (u32??)</td>
+    <td>i32_le (u32??)</td>
     <td>The length of the certificate chain data.</td>
   </tr>
   <tr>
@@ -331,7 +331,7 @@ In the sections below you find information about the Bedrock Packet payload for 
   </tr>
   <tr>
     <td>Skin data length</td>
-    <td>i32 (u32??)</td>
+    <td>i32_le (u32??)</td>
     <td>The length of the skin data.</td>
   </tr>
   <tr>
